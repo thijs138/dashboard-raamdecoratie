@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Dashboard Q1 2026 — raamdecoratie.com</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+<style>
+body { font-family: Arial, sans-serif; background:#f4f4f2; margin:0; }
+
+.topbar { background:#2D2D2D; color:#fff; padding:12px 16px; }
+.logo { color:#F59901; font-weight:700; }
+.subtitle { font-size:12px; color:#bbb; }
+
+.tab-bar { display:flex; overflow-x:auto; background:#fff; }
+.tab { flex:0 0 auto; padding:12px 16px; cursor:pointer; color:#666; }
+.tab.active { color:#F59901; border-bottom:3px solid #F59901; }
+
+.page { display:none; padding:16px; }
+.page.active { display:block; }
+
+.kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi { background:#fff; padding:14px; border-radius:10px; }
+.kpi .value { font-size:20px; font-weight:700; }
+.kpi.accent { background:#F59901; color:#fff; }
+
+.chart-card { background:#fff; padding:12px; border-radius:10px; margin-bottom:14px; }
+canvas { max-height:260px !important; }
+
+.scroll-table { overflow-x:auto; }
+table { min-width:600px; font-size:12px; border-collapse:collapse; }
+th, td { padding:6px; border-bottom:1px solid #eee; }
+th { background:#2D2D2D; color:#fff; }
+
+@media (min-width:768px){
+  .kpi-grid { grid-template-columns:repeat(4,1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="logo">raamdecoratie.com</div>
+  <div class="subtitle">Sales Dashboard — Q1 2026</div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab active" onclick="showPage('overzicht',this)">Overzicht</div>
+  <div class="tab" onclick="showPage('adviseurs',this)">Adviseurs</div>
+  <div class="tab" onclick="showPage('provincie',this)">Provincie</div>
+  <div class="tab" onclick="showPage('nabellen',this)">Nabellen</div>
+</div>
+
+<div class="page active" id="overzicht">
+  <div class="kpi-grid">
+    <div class="kpi accent"><div>Totaal</div><div class="value">1.397</div></div>
+    <div class="kpi"><div>Besteld</div><div class="value">1.042</div></div>
+    <div class="kpi"><div>Conversie</div><div class="value">74,6%</div></div>
+    <div class="kpi"><div>Omzet</div><div class="value">€1.89M</div></div>
+  </div>
+
+  <div class="chart-card"><canvas id="c1"></canvas></div>
+  <div class="chart-card"><canvas id="c2"></canvas></div>
+</div>
+
+<div class="page" id="adviseurs">
+  <div class="chart-card"><canvas id="c3"></canvas></div>
+</div>
+
+<div class="page" id="provincie">
+  <div class="chart-card"><canvas id="c4"></canvas></div>
+</div>
+
+<div class="page" id="nabellen">
+  <div class="chart-card"><canvas id="c5"></canvas></div>
+</div>
+
+<script>
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+new Chart(document.getElementById('c1'), {
+  type:'bar',
+  data:{labels:['Jan','Feb','Mrt'],datasets:[
+    {label:'Besteld',data:[311,366,365]},
+    {label:'Niet besteld',data:[95,140,120]}
+  ]}
+});
+
+new Chart(document.getElementById('c2'), {
+  type:'line',
+  data:{labels:['Jan','Feb','Mrt'],datasets:[{label:'Conversie',data:[76,72,75]}]}
+});
+
+new Chart(document.getElementById('c3'), {
+  type:'bar',
+  data:{labels:['Dennis','Ramon','Michel'],datasets:[{label:'Conversie',data:[85,87,76]}]}
+});
+
+new Chart(document.getElementById('c4'), {
+  type:'bar',
+  data:{labels:['Overijssel','Zuid-Holland','NH'],datasets:[{label:'Conversie',data:[83,73,59]}]}
+});
+
+new Chart(document.getElementById('c5'), {
+  type:'doughnut',
+  data:{labels:['Geen gehoor','Mee bezig','Afgehaakt'],datasets:[{data:[108,63,23]}]}
+});
+</script>
+
+</body>
+</html>
